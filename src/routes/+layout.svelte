@@ -1,28 +1,10 @@
-<script>
-	import { page } from '$app/stores';
-	let user = $page.data.user;
-	import md5 from 'md5';
+<script lang="ts">
+	// Inter, self-hosted — no Google Fonts request needed, works offline.
+	import '@fontsource-variable/inter';
 </script>
 
 <svelte:head>
-	{#if user}
-		<title>{user.meta.title}</title>
-		<link
-			rel="icon"
-			href="https://gravatar.com/avatar/{md5(user.email.trim().toLowerCase())}?s=16&d=mp&r=pg"
-		/>
-		<meta name="description" content={user.meta.description} />
-
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={user.meta.title} />
-		<meta property="og:description" content={user.meta.description} />
-		<meta property="og:image" content={user.meta.image} />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={user.meta.title} />
-		<meta name="twitter:description" content={user.meta.description} />
-		<meta name="twitter:image" content={user.meta.image} />
-		<meta name="theme-color" content={user.meta.color} />
-	{/if}
+	<title>LinkNexus</title>
 	<link
 		rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -31,12 +13,10 @@
 		referrerpolicy="no-referrer"
 	/>
 	<style>
-		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 		:root {
 			--good: #45e645;
 			--bad: #ff4d4d;
-			--primary: #4dbbff;
+			--primary: #4f5bf5;
 		}
 
 		body {
@@ -45,9 +25,11 @@
 			min-height: 100vh;
 			background-color: #f5f5fa;
 			color: #292727;
-			font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,
-				'Helvetica Neue', Oxygen, Cantarell, sans-serif;
+			font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+				Ubuntu, 'Helvetica Neue', Oxygen, Cantarell, sans-serif;
 			font-weight: 500;
+			-webkit-font-smoothing: antialiased;
+			text-rendering: optimizeLegibility;
 		}
 
 		* {
@@ -105,6 +87,11 @@
 
 		button:active {
 			filter: brightness(0.85);
+		}
+
+		::selection {
+			background: rgba(99, 102, 241, 0.4);
+			color: #fff;
 		}
 	</style>
 </svelte:head>
