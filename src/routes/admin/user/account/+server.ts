@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import * as validator from '$lib/validation';
 import type { IUser } from '$lib/types';
-import jwt from 'jsonwebtoken';
+import { sign } from '$lib/jwt';
 import { JWT_KEY } from '$config';
 
 export async function POST({ cookies, request, locals }) {
@@ -18,7 +18,7 @@ export async function POST({ cookies, request, locals }) {
 		validUser.bio = bio;
 
 		await validUser.save();
-		const token = jwt.sign({ username }, JWT_KEY, { expiresIn: '7d' });
+		const token = sign({ username }, JWT_KEY);
 		cookies.set('session', token, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === 'production',

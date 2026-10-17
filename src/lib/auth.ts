@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { sign, verify } from '$lib/jwt';
 import { JWT_KEY } from '$config';
 import { User } from '$lib/mongo';
 import type { IUser } from '$lib/types';
@@ -22,7 +22,7 @@ export const login = async (
 
 	const passwordMatch = bcrypt.compareSync(password, userInDB.password);
 	if (passwordMatch) {
-		const token = jwt.sign({ username }, JWT_KEY, { expiresIn: '7d' });
+		const token = sign({ username }, JWT_KEY);
 		return { success: true, token };
 	}
 
@@ -34,7 +34,7 @@ export const getUserFromJWT = async (
 	projection?: Projection
 ): Promise<IUser | null> => {
 	try {
-		const { username } = jwt.verify(token, JWT_KEY) as { username: string };
+		const { username } = verify<{ username: string }>(token, JWT_KEY);
 		const user = await getUserFromUsername(username, projection);
 		return user;
 	} catch (error) {
@@ -72,7 +72,7 @@ export const register = async (
 			password: hashedPassword
 		});
 
-		const token = jwt.sign({ username }, JWT_KEY, { expiresIn: '7d' });
+		const token = sign({ username }, JWT_KEY);
 		return { success: true, token };
 	} catch (error) {
 		console.error(error);

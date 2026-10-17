@@ -1,7 +1,10 @@
 import { checkAuth } from '$lib/auth';
 import { connect } from '$lib/mongo';
+import { DEMO } from '$config';
 import { redirect, type Handle, error } from '@sveltejs/kit';
-await connect();
+
+// In DEMO mode nothing touches the database, so skip the connection entirely.
+if (!DEMO) await connect();
 
 const requestCounter = new Map();
 const maxReqs = 10000;
@@ -26,6 +29,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const count = requestCounter.set(ip, (requestCounter.get(ip) || 0) + 1).get(ip);
 	if (count > maxReqs) {
 		throw error(429, 'Too many requests.');
+	}
+
+	// The dashboard and auth flows require a database; in DEMO mode the
+	// public surfaces (landing page + demo profiles) are the product.
+	if (DEMO && (event.url.pathname.startsWith('/admin') || event.url.pathname.startsWith('/auth'))) {
+		throw redirect(303, '/');
 	}
 
 	if (event.url.pathname.startsWith('/admin')) {
