@@ -27,7 +27,7 @@
 		"@typescript-eslint/parser": "^8.76.0",
 		"bcryptjs": "^2.4.3",
 		"cross-env": "^10.1.0",
-		"eslint": "^8.57.1",
+		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^2.46.1",
 		"lucide-svelte": "^1.0.1",
